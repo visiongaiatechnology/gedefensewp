@@ -18,7 +18,7 @@
 [![Version](https://img.shields.io/badge/Version-8.6.2_Open_Core-d4b47c?style=for-the-badge)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-Public_Beta-fbbf24?style=for-the-badge)](#02--overview)
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-2563eb?style=for-the-badge)](LICENSE)
-[![PHP](https://img.shields.io/badge/PHP-8.2--8.4-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2--8.6-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![Deps](https://img.shields.io/badge/External_PHP_Deps-0-10b981?style=for-the-badge)](#04--core-19-module-matrix)
 
 **PRE-BOOT ADMISSION · WAF · XDR · RASP · BEHAVIORAL HORIZON · DECEPTION · MERKLE INTEGRITY · EGRESS SHIELD · HARDENING · CRYPTOGRAPHIC VAULT · OPEN CORE**
@@ -35,16 +35,16 @@
 
 <br />
 
-<img width="1280" alt="GeDefense WP 8.6.2 — Overview Command Center (2K UI Preview)" src="docs/screenshots/01-overview-2k.png" />
+<img width="1280" alt="GeDefense WP 8.6.2 — Kontrollzentrum & Cyber Defense (2K Real PHP View)" src="docs/screenshots/01-overview-2k.png" />
 
 <table>
   <tr>
-    <td width="50%"><img alt="GeDefense WP 8.6.2 — 19-Module Defense Matrix (2K UI Preview)" src="docs/screenshots/02-modules-2k.png" /></td>
-    <td width="50%"><img alt="GeDefense WP 8.6.2 — Hotfix 8.6.2 Hardening & Integrity (2K UI Preview)" src="docs/screenshots/03-hardening-862-2k.png" /></td>
+    <td width="50%"><img alt="GeDefense WP 8.6.2 — Architektur-Sicherheitszentrale (2K Real PHP View)" src="docs/screenshots/02-modules-2k.png" /></td>
+    <td width="50%"><img alt="GeDefense WP 8.6.2 — Add-On Hub & Modul-Verwaltung (2K Real PHP View)" src="docs/screenshots/03-hardening-862-2k.png" /></td>
   </tr>
 </table>
 
-<sub><em>UI Preview — captured at native 2560×1440 (2K QHD) using the real plugin CSS and synthetic demo telemetry (no production secrets).</em></sub>
+<sub><em>Real plugin PHP views rendered at native 2560×1440 (2K QHD) using the actual plugin CSS, icon &amp; synthetic demo telemetry (no production secrets).</em></sub>
 
 </div>
 
@@ -68,7 +68,7 @@
 
 ## 02 · Overview
 
-**GeDefense WP `8.6.2` — Open Core** is a modular, **zero-external-dependency** WordPress security suite for **PHP `8.2`–`8.4`** and **WordPress `6.0+`**. Instead of relying on a single flat firewall rule file, it coordinates **pre-boot admission**, **deep-packet WAF inspection**, **runtime database/RASP shielding**, **autonomous XDR containment**, **Merkle self-integrity (`28` components)**, **local GeoIP/ASN lookup**, and **zero-CDN emoji pinning (`4,009` bundled Twemoji `17.0.1` SVGs)**.
+**GeDefense WP `8.6.2` — Open Core** is a modular, **zero-external-dependency** WordPress security suite for **PHP `8.2`–`8.6`** and **WordPress `6.0+`**. Instead of relying on a single flat firewall rule file, it coordinates **pre-boot admission**, **deep-packet WAF inspection**, **runtime database/RASP shielding**, **autonomous XDR containment**, **Merkle self-integrity (`28` components)**, **local GeoIP/ASN lookup**, and **zero-CDN emoji pinning (`4,009` bundled Twemoji `17.0.1` SVGs)**.
 
 - **Privacy & Local-First:** GeoIP/ASN lookups use local binary `fseek()` (~`0.25–0.45 ms`); zero external HTTP calls, zero DNS reverse lookups, zero cloud telemetry.
 - **Zero External PHP Dependencies:** `strict_types=1` PHP stdlib only — no Composer runtime supply chain.
@@ -113,7 +113,7 @@ flowchart TB
   AEGIS --> TITAN["Layer 2 · TITAN REST/CSP Guard (Default-On · wp-json Normalized)"]
   TITAN --> RASP["Layer 3 · MORPHEUS RASP (Scoped Options DML · wpdb Self-Stop)"]
   RASP --> IO["AIRLOCK Upload (No SVG · Archive PHP Score 85) · STYX Egress"]
-  IO --> WP["WordPress 6.0+ Core (PHP 8.2–8.4 · 0 External Deps)"]
+  IO --> WP["WordPress 6.0+ Core (PHP 8.2–8.6 · 0 External Deps)"]
   IO -.-> XDR["TRINITY XDR · Ghost Trap · NEMESIS Canaries"]
   WP -.-> INT["CHRONOS · Merkle Integrity (28 Components · SHA-256 Pinned)"]
   WP -.-> VAULT["Key Vault (AES-256-GCM · HKDF-SHA256 from wp-config Salts)"]
@@ -126,13 +126,20 @@ flowchart TB
 ## 06 · Verification, Tests & Release Integrity
 
 - **SHA-256 Checksum & Pinned Manifest:** `GeDefense-WP-8.6.2-Open-Core.zip.sha256` proves archive **integrity**; `VIS_MANIFEST_DIGEST` (`7ab7794fd7f9689a00ce5c3b52aba9ea367d19553825f1b6df2f0b15d91413da`) pins all **`28` runtime components** inside `integrity/module-manifest.json`. *(No detached GPG/PQC release signature ships for the WP ZIP yet.)*
-- **Executed PHP Verification (`8.6.2`):**
+- **Executed PHP Verification (`8.6.2` — CI Gate & Complete 35-Suite Test Matrix):**
+  - `scripts/` contains **`35`** standalone `*-regression.php` suites (**Complete 35-Suite Test Matrix**); `.github/workflows/hardening.yml` runs full `php -l` across the repo plus the 10 core dependency-free CI suites on PHP **`8.2`–`8.6`**.
   - `php -l` across all 12 modified PHP files → **`PASS` (0 syntax errors)**
-  - `scripts/wp-862-hardening-regression.php` → **`PASS (GF-001..GF-006)`**
+  - `scripts/security-regression.php` → **`PASS` (`199` local PHP files, `220` source files)**
+  - `scripts/hardening-regression.php` → **`PASS` (`72` assertions)**
+  - `scripts/integrity-regression.php` → **`PASS` (`28` components)**
+  - `scripts/aegis-regression.php` → **`PASS`**
   - `scripts/namespace-regression.php` → **`PASS`**
-  - `scripts/oracle-distillation-regression.php` → **`PASS`**
+  - `scripts/dashboard-ui-regression.php` → **`PASS`**
+  - `scripts/dashboard-telemetry-regression.php` → **`PASS`**
+  - `scripts/cerberus-loopback-ban-regression.php` → **`PASS`**
   - `scripts/audit-fixes-regression.php` → **`PASS (FIND-001..FIND-017 + HOTFIX-8.6.1-TWEMOJI)`**
-  - `scripts/integrity-regression.php` → **`PASS (28 components)`**
+  - `scripts/wp-862-hardening-regression.php` → **`PASS (GF-001..GF-006)`**
+  - `scripts/oracle-distillation-regression.php` → **`PASS`**
 
 ---
 

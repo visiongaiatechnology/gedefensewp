@@ -18,7 +18,7 @@
 [![Version](https://img.shields.io/badge/Version-8.6.2_Open_Core-d4b47c?style=for-the-badge)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-Public_Beta-fbbf24?style=for-the-badge)](#02--überblick)
 [![License](https://img.shields.io/badge/Lizenz-AGPL--3.0--or--later-2563eb?style=for-the-badge)](LICENSE)
-[![PHP](https://img.shields.io/badge/PHP-8.2--8.4-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2--8.6-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![Deps](https://img.shields.io/badge/Externe_PHP--Deps-0-10b981?style=for-the-badge)](#04--19-module-matrix)
 
 **PRE-BOOT ADMISSION · WAF · XDR · RASP · BEHAVIORAL HORIZON · DECEPTION · MERKLE INTEGRITY · EGRESS SHIELD · HARDENING · CRYPTOGRAPHIC VAULT · OPEN CORE**
@@ -68,7 +68,7 @@
 
 ## 02 · Überblick
 
-**GeDefense WP `8.6.2` — Open Core** ist eine modulare WordPress-Sicherheitssuite **ohne externe PHP-Abhängigkeiten** für **PHP `8.2`–`8.4`** und **WordPress `6.0+`** — mit **Pre-Boot-Admission**, **DPI-WAF**, **DB-/RASP-Schild**, **autonomem XDR**, **Merkle-Selbstintegrität (`28` Komponenten)**, lokalem **GeoIP/ASN-Lookup** und **Zero-CDN-Emoji-Mirror (`4.009` lokale Twemoji-`17.0.1`-SVGs)**.
+**GeDefense WP `8.6.2` — Open Core** ist eine modulare WordPress-Sicherheitssuite **ohne externe PHP-Abhängigkeiten** für **PHP `8.2`–`8.6`** und **WordPress `6.0+`** — mit **Pre-Boot-Admission**, **DPI-WAF**, **DB-/RASP-Schild**, **autonomem XDR**, **Merkle-Selbstintegrität (`28` Komponenten)**, lokalem **GeoIP/ASN-Lookup** und **Zero-CDN-Emoji-Mirror (`4.009` lokale Twemoji-`17.0.1`-SVGs)**.
 
 ---
 
@@ -104,7 +104,7 @@ flowchart TB
   AEGIS --> TITAN["Layer 2 · TITAN REST/CSP Guard (Standard: Ein)"]
   TITAN --> RASP["Layer 3 · MORPHEUS RASP (Scoped DML · wpdb Self-Stop)"]
   RASP --> IO["AIRLOCK Upload · STYX Egress"]
-  IO --> WP["WordPress 6.0+ Core (PHP 8.2–8.4 · 0 Deps)"]
+  IO --> WP["WordPress 6.0+ Core (PHP 8.2–8.6 · 0 Deps)"]
   IO -.-> XDR["TRINITY XDR · Ghost Trap · NEMESIS"]
   WP -.-> INT["CHRONOS · Merkle-Integrität (28 Komponenten)"]
   WP -.-> VAULT["Key Vault (AES-256-GCM · HKDF-SHA256)"]

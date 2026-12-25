@@ -492,7 +492,7 @@ foreach ([
 }
 
 $readmeSource = (string)file_get_contents($root . '/README.md');
-$assertContains($readmeSource, 'Complete 29-Suite Test Matrix', 'README test matrix count is out of sync.');
+$assertContains($readmeSource, 'Complete 35-Suite Test Matrix', 'README test matrix count is out of sync.');
 $assertContains($readmeSource, 'hardening-regression.php', 'README does not document the hardening suite.');
 
 // =============================================================================

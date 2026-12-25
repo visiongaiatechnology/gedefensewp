@@ -13,7 +13,7 @@
 [![Version](https://img.shields.io/badge/Version-8.6.2_Open_Core-d4b47c?style=for-the-badge)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/Status-Public_Beta-fbbf24?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-2563eb?style=for-the-badge)](LICENSE)
-[![PHP](https://img.shields.io/badge/PHP-8.2--8.4-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2--8.6-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![Deps](https://img.shields.io/badge/External_PHP_Deps-0-10b981?style=for-the-badge)](#)
 
 **PRE-BOOT ADMISSION · WAF · XDR · RASP · BEHAVIORAL HORIZON · DECEPTION · MERKLE INTEGRITY · EGRESS SHIELD · HARDENING · CRYPTOGRAPHIC VAULT · OPEN CORE**
