@@ -3,9 +3,9 @@
  * Plugin Name: GeDefense WP - Open Core
  * Plugin URI: https://github.com/visiongaiatechnology/gedefensewp
  * Description: OMEGA-CLASS Security Suite. High-Performance Integrity Monitoring, Active Defense & RASP Matrix.
- * Version: 8.6.1
+ * Version: 8.6.2
  * Author: VisionGaiaTechnology
- * Author URI: https://visiongaiatechnology.de
+ * Author URI: https://github.com/visiongaiatechnology
  * License: AGPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/agpl-3.0.html
  * Requires at least: 6.0
@@ -44,8 +44,8 @@ if (defined('VIS_VERSION')) {
     return;
 }
 
-define('VIS_VERSION', '8.6.1 OPEN CORE');
-define('VIS_MANIFEST_DIGEST', '2173f237a8d987ba70b5c1db7f4952977e064ca9db8b76fb1aefa64656ecaab2');
+define('VIS_VERSION', '8.6.2 OPEN CORE');
+define('VIS_MANIFEST_DIGEST', '7ab7794fd7f9689a00ce5c3b52aba9ea367d19553825f1b6df2f0b15d91413da');
 define('VIS_PRODUCT_NAME', 'GeDefense WP - Open Core');
 define('VIS_PATH', plugin_dir_path(__FILE__));
 define('VIS_URL', plugin_dir_url(__FILE__));

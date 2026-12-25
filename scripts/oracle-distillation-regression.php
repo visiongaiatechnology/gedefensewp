@@ -86,10 +86,10 @@ foreach ($safeCases as $payload) {
 }
 
 // 2b. Local site host and self-referers must never trigger remote asset hijacking.
-$_SERVER['HTTP_HOST'] = 'visiongaiatechnology.de';
+$_SERVER['HTTP_HOST'] = 'example.com';
 $localSiteCases = [
-    'https://visiongaiatechnology.de/wp-login.php?redirect_to=https%3A%2F%2Fvisiongaiatechnology.de%2Fwp-admin%2F',
-    'https://sub.visiongaiatechnology.de/wp-admin/admin-ajax.php',
+    'https://example.com/wp-login.php?redirect_to=https%3A%2F%2Fexample.com%2Fwp-admin%2F',
+    'https://sub.example.com/wp-admin/admin-ajax.php',
     'http://localhost/test.php',
     'http://127.0.0.1:8080/wp-admin/load-scripts.php',
 ];
@@ -100,8 +100,8 @@ foreach ($localSiteCases as $payload) {
 
 // Adversarial test: domain spoofing / suffix attacks must still be blocked.
 $spoofedCases = [
-    'https://visiongaiatechnology.de.evil.com/shell.php',
-    'https://notvisiongaiatechnology.de/backdoor.php',
+    'https://example.com.evil.com/shell.php',
+    'https://notexample.com/backdoor.php',
 ];
 foreach ($spoofedCases as $payload) {
     $v = verdict($payload);

@@ -361,7 +361,7 @@ $site_url = site_url();
                         <span><?php esc_html_e('XML-RPC sperren (DDoS-Schutz)', 'vgt-sentinel'); ?></span>
                     </label>
                     <label class="vgt-checkbox-label" style="display:flex; align-items:center; gap:6px; color:#fff; cursor:pointer;">
-                        <input type="checkbox" name="vis_config[titan_block_rest]" value="1" <?php checked(!empty($opt['titan_block_rest'])); ?>>
+                        <input type="checkbox" name="vis_config[titan_block_rest]" value="1" <?php checked(!isset($opt['titan_block_rest']) || !empty($opt['titan_block_rest'])); ?>>
                         <span><?php esc_html_e('REST-API User Enumeration blockieren', 'vgt-sentinel'); ?></span>
                     </label>
                     <label class="vgt-checkbox-label" style="display:flex; align-items:center; gap:6px; color:#fff; cursor:pointer;">

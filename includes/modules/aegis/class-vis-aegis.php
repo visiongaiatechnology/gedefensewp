@@ -1023,10 +1023,11 @@ final class VIS_Aegis {
             return true;
         }
 
-        // The server's own public address is used by WP-Cron, health probes and
-        // internal curl calls. It can never be a spoofed remote client address.
+        // The server's own address is used by direct local WP-Cron, health probes
+        // and internal curl calls. Skip only when no reverse-proxy forwarding
+        // headers are present so a proxied loopback fallback can never bypass WAF.
         $server_ip = (string)($_SERVER['SERVER_ADDR'] ?? '');
-        if ($server_ip !== '' && $server_ip === $ip) {
+        if (!$proxy_headers_present && $server_ip !== '' && $server_ip === $ip) {
             return true;
         }
 

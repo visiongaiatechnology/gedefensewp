@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) exit; ?>
         </div>
         <div>
             <h2 class="vgt-brand-title"><?php esc_html_e('GEDEFENSE', 'vgt-sentinel'); ?><span><?php esc_html_e('WP', 'vgt-sentinel'); ?></span></h2>
-            <a href="https://visiongaiatechnology.de" target="_blank" rel="noopener noreferrer" class="vgt-brand-sub"><?php esc_html_e('by VisionGaiaTechnology', 'vgt-sentinel'); ?></a>
+            <a href="https://github.com/visiongaiatechnology" target="_blank" rel="noopener noreferrer" class="vgt-brand-sub"><?php esc_html_e('by VisionGaiaTechnology', 'vgt-sentinel'); ?></a>
         </div>
     </div>
 

@@ -168,8 +168,8 @@ final class Gorgon_Ajax {
     }
 
     private static function get_node_id(): string {
-        $salt = class_exists('VIS_Security')
-            ? VIS_Security::install_key('gorgon-node')
+        $salt = class_exists('\VIS_Security')
+            ? \VIS_Security::install_key('gorgon-node')
             : (string)(function_exists('wp_salt') ? wp_salt('auth') : '');
         return hash_hmac('sha384', get_site_url(), $salt);
     }

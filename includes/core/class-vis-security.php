@@ -335,6 +335,36 @@ final class VIS_Security {
         );
     }
 
+    /**
+     * Accepts RFC 1918 IPv4 and IPv6 ULA unicast client addresses when sitting
+     * behind an explicitly configured trusted reverse proxy (e.g. L7 inline
+     * edge on loopback in private/on-prem networks). Loopback, link-local,
+     * unspecified, multicast and reserved addresses are always rejected.
+     */
+    public static function is_private_client_ip(string $ip): bool {
+        if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+            return false;
+        }
+        $packed = @inet_pton($ip);
+        if ($packed === false) {
+            return false;
+        }
+        if (strlen($packed) === 4) {
+            $long = unpack('N', $packed)[1] ?? 0;
+            return (($long & 0xFF000000) === 0x0A000000)
+                || (($long & 0xFFF00000) === 0xAC100000)
+                || (($long & 0xFFFF0000) === 0xC0A80000);
+        }
+        if (strlen($packed) === 16) {
+            return (ord($packed[0]) & 0xFE) === 0xFC;
+        }
+        return false;
+    }
+
+    private static function is_routable_client_ip(string $ip): bool {
+        return self::is_public_ip($ip) || self::is_private_client_ip($ip);
+    }
+
     public static function client_ip(): string {
         $candidate = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
         $remote_addr = filter_var($candidate, FILTER_VALIDATE_IP) ? (string)$candidate : '0.0.0.0';
@@ -355,13 +385,13 @@ final class VIS_Security {
                     $chain = array_reverse(array_map('trim', explode(',', $forwarded)));
                     foreach ($chain as $hop) {
                         if (self::matches_trusted_proxy($hop, $trusted)) continue;
-                        if (self::is_public_ip($hop)) return $hop;
+                        if (self::is_routable_client_ip($hop)) return $hop;
                     }
                 }
 
                 foreach (['HTTP_TRUE_CLIENT_IP', 'HTTP_X_REAL_IP'] as $header) {
-                    $edge_ip = $_SERVER[$header] ?? '';
-                    if (is_string($edge_ip) && self::is_public_ip($edge_ip)) return $edge_ip;
+                    $edge_ip = trim((string)($_SERVER[$header] ?? ''));
+                    if ($edge_ip !== '' && self::is_routable_client_ip($edge_ip)) return $edge_ip;
                 }
             }
         }

@@ -380,8 +380,8 @@ final class ThreatIntelligence {
         $code      = 0;
         $pinned_ok = false;
 
-        if (class_exists('VIS_Security') && method_exists('VIS_Security', 'pinned_https_get')) {
-            $pinned = VIS_Security::pinned_https_get(
+        if (class_exists('\VIS_Security') && method_exists('\VIS_Security', 'pinned_https_get')) {
+            $pinned = \VIS_Security::pinned_https_get(
                 $url,
                 25,
                 20 * 1024 * 1024,

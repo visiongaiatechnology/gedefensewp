@@ -74,12 +74,13 @@ final class Morpheus_Tracer {
         return false;
     }
 
-    public function identify_caller(): string {
+    public function identify_caller( bool $stop_at_self_after_wpdb = false ): string {
         // Tieferer Stack & Single-File-Plugins auflösen (FIND-013).
         $stack = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 80 ); 
         
         // Den Pfad des Sentinel Plugins selbst ermitteln, um es zu ignorieren
         $vis_path = defined('VIS_PATH') ? strtolower( wp_normalize_path( VIS_PATH ) ) : '';
+        $seen_wpdb = false;
 
         foreach ( $stack as $frame ) {
             if ( ! isset( $frame['file'] ) ) {
@@ -88,21 +89,28 @@ final class Morpheus_Tracer {
 
             $file = strtolower( wp_normalize_path( $frame['file'] ) );
 
+            // Track when we cross wpdb so GeDefense's own SQL writes (below wpdb)
+            // are never blamed on a plugin higher up the call chain (e.g. WooCommerce hooks).
+            if ( str_contains( $file, '/wp-includes/wp-db.php' ) ||
+                 str_contains( $file, '/wp-includes/class-wpdb.php' ) ) {
+                $seen_wpdb = true;
+                continue;
+            }
+
             // 1. Eigene Ausführung ignorieren (VGT Sentinel / Morpheus selbst)
-            if ( ! empty( $vis_path ) && str_starts_with( $file, $vis_path ) ) {
-                continue;
-            }
-            if ( self::is_self_file( $file ) ) {
-                continue;
-            }
-            if ( str_contains( $file, 'vgt-sentinel-bridge.php' ) ) {
+            $is_self = ( ! empty( $vis_path ) && str_starts_with( $file, $vis_path ) )
+                || self::is_self_file( $file )
+                || str_contains( $file, 'vgt-sentinel-bridge.php' );
+            if ( $is_self ) {
+                if ( $stop_at_self_after_wpdb && $seen_wpdb ) {
+                    return 'core';
+                }
                 continue;
             }
 
             // 2. WordPress Core Hooks & Proxy-Dateien ignorieren
             if ( str_contains( $file, '/wp-includes/class-wp-hook.php' ) || 
                  str_contains( $file, '/wp-includes/plugin.php' ) || 
-                 str_contains( $file, '/wp-includes/wp-db.php' ) || 
                  str_contains( $file, '/wp-includes/option.php' ) ||
                  str_contains( $file, '/wp-includes/functions.php' ) ) {
                 continue;

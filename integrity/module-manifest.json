@@ -17,11 +17,11 @@
         },
         "core": {
             "files": 15,
-            "root_hash": "1e9a4cac0374dd50358ca46c616f84e4dc74a6027e92a24cf2f254448d625c49"
+            "root_hash": "86d9fe1880391d248df0767a909a8b807cb6af49788a11a73d526fad72242e1e"
         },
         "dashboard": {
             "files": 89,
-            "root_hash": "41a5a453294e2b5706c675d4b80741cb5b2f3f6e1f616ae08ef1af1cb7eb32bf"
+            "root_hash": "f437b8237bdc39948abf985e8623d07cb678036c9b5d0d8d8cef5161c00d0043"
         },
         "xdr": {
             "files": 9,
@@ -33,7 +33,7 @@
         },
         "aegis": {
             "files": 2,
-            "root_hash": "166a01da8b51f276e5c358623dc49b20eaae8671454d2a8d437805003896a3ea"
+            "root_hash": "4877d826fab492994fa6f568a3e3030f2e140ea4bb0cd94af5f66f6265c10e15"
         },
         "airlock": {
             "files": 4,
@@ -57,7 +57,7 @@
         },
         "gorgon": {
             "files": 6,
-            "root_hash": "b832ac0eeb59c427eb2a2fc246037bb95e7288d1dc905ea1ed93256756192f04"
+            "root_hash": "b401877b5e651a728f592cc8cb489a48c2507256400faa3c98e7cc68f70eaaec"
         },
         "hades": {
             "files": 1,
@@ -69,11 +69,11 @@
         },
         "morpheus": {
             "files": 10,
-            "root_hash": "a26cc783bd5d34500c4540d2ecc0b1bdde4b23d668a04294bdd606e0329974a7"
+            "root_hash": "2e9859538d979cf2e0ff6048bfbd5c1b7429ba4bc79e533474737cb2451473dc"
         },
         "nemesis": {
             "files": 1,
-            "root_hash": "c0c176e8679bf031be981ba64c66b9112f1c5f9057c76be1d1c7310bf0bfd2b3"
+            "root_hash": "11dcd96c2c924105d1fbf5853ed36c7aa415124af3b93ba7a75daab0f8e8ef5a"
         },
         "oracle": {
             "files": 1,
@@ -89,11 +89,11 @@
         },
         "threat-intel": {
             "files": 1,
-            "root_hash": "8f06d1048a67c9cf9e9c529bfd7e76efe85cdcf74d4b42baa55a3233ba0124fb"
+            "root_hash": "317a8a53909f20ee3e7f4d4e7f765f6c002ed7dea265b58ab37d9a24b4c484dc"
         },
         "titan": {
             "files": 13,
-            "root_hash": "95b0dc2ca402de5cd2fb416665510d7db78db740de1eae78aac3571588390cb3"
+            "root_hash": "7a48abde864daf1a0ed2ec649bb3ddce49527feed70091aecd59b6b7a93e3335"
         },
         "throneguard": {
             "files": 2,

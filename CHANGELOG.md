@@ -1,5 +1,24 @@
 # Changelog
 
+## 8.6.2 - 2026-12-25 - Security Hotfix (GF-001..GF-006, GF-008)
+
+### Security
+
+- **Namespaced `\VIS_Security` Calls (`GF-001`):** Fixed unqualified `VIS_Security` calls inside namespaced modules (`includes/modules/nemesis/class-vis-nemesis.php`, `includes/modules/gorgon/src/class-vis-gorgon-ajax.php`, `includes/modules/threat-intel/class-vis-threat-intel.php`) to `\VIS_Security::`.
+- **Trusted-Proxy Client IP Resolution (`GF-002`):** Hardened `VIS_Security::client_ip()` and `is_private_client_ip()` to resolve RFC1918/ULA client IPs only behind explicitly trusted proxies (`VIS_TRUSTED_PROXY_IPS`), keeping loopback, link-local, unspecified, and untrusted `X-Forwarded-For` hops rejected; updated AEGIS `SERVER_ADDR` check so proxied requests cannot bypass inspection.
+- **Morpheus DB Shield & Tracer (`GF-003`):** Added `Morpheus_Shield_DB::is_benign_options_dml()` allowing narrowly scoped `_transient_` / `_wc_session_` cleanup/upserts while blocking dangerous option writes (`users_can_register`, `siteurl`), `OR` injections, stacked queries, and subqueries; added `class-wpdb.php` / `stop_at_self_after_wpdb` self-stop guard in `class-morpheus-tracer.php`.
+- **Titan REST Default-On & Normalization (`GF-005` / `GF-008`):** Enabled `titan_block_rest` by default in both `view-setup_wizard.php` and runtime `class-vis-titan.php`, added `wp-json/` prefix normalization and `rawurldecode()` traversal defense, and explicitly allowlisted `visiongaia/v1/titan/csp-report` (HMAC token verified).
+- **CI Supply-Chain Hardening (`GF-006`):** Pinned GitHub Actions in `.github/workflows/hardening.yml` to immutable commit SHAs and set `persist-credentials: false` on checkout steps.
+- **Repository Hygiene:** Replaced internal domain placeholders in `gedefense-wp.php`, `view-gorgon.php`, `view-sidebar.php`, and `scripts/oracle-distillation-regression.php` with neutral public URLs (`github.com/visiongaiatechnology`, `example.com`).
+
+### Changed & Tests
+
+- Bumped plugin version to **`8.6.2`** (`VIS_VERSION = '8.6.2 OPEN CORE'`) and regenerated `integrity/module-manifest.json` + `VIS_MANIFEST_DIGEST` (`7ab7794fd7f9689a00ce5c3b52aba9ea367d19553825f1b6df2f0b15d91413da`, 28 components).
+- Added [`scripts/wp-862-hardening-regression.php`](scripts/wp-862-hardening-regression.php) and extended [`scripts/namespace-regression.php`](scripts/namespace-regression.php).
+- Verified locally with PHP `8.2+`: `php -l` (12/12 modified files PASS), `wp-862-hardening-regression.php` PASS, `namespace-regression.php` PASS, `oracle-distillation-regression.php` PASS, `audit-fixes-regression.php` PASS (`FIND-001..FIND-017` + `HOTFIX-8.6.1-TWEMOJI`), `integrity-regression.php` PASS (`28` components).
+
+---
+
 ## 8.6.1 - 2026-11-21 - Local Twemoji 17.0.1 Mirror & Zero-CDN Emoji Hotfix
 
 ### Security & Privacy

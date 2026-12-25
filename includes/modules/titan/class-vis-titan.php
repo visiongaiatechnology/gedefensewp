@@ -354,22 +354,36 @@ final class VIS_Titan {
         elseif ($applicationPasswords === 'audit') add_action('application_password_did_authenticate', [$this, 'audit_application_password'], 10, 2);
 
         // REST API Restriction (VGT SUPREME: Traversal Defense & O(1) Scalability)
-        if ($this->opt_enabled('titan_block_rest')) {
+        // Secure default: enabled when unset; explicit 0 still opts out cleanly.
+        if (!array_key_exists('titan_block_rest', $this->options) || !empty($this->options['titan_block_rest'])) {
             add_filter('rest_authentication_errors', function($result) {
                 if (!empty($result)) return $result;
                 if (is_user_logged_in()) return $result;
                 
                 $route = (string)($GLOBALS['wp']->query_vars['rest_route'] ?? ($_SERVER['REQUEST_URI'] ?? ''));
+                $decoded_route = rawurldecode($route);
                 
-                // VGT TRAVERSAL DEFENSE
-                if (str_contains($route, '..')) {
+                // VGT TRAVERSAL DEFENSE (raw and percent-decoded)
+                if (str_contains($route, '..') || str_contains($decoded_route, '..')) {
                     return new WP_Error('rest_forbidden', 'VGT_OS: Path Traversal Detected.', ['status' => 403]);
                 }
 
-                $normalized_route = ltrim(wp_normalize_path($route), '/');
+                $path = (string)(parse_url($route, PHP_URL_PATH) ?? $route);
+                $normalized_route = ltrim(wp_normalize_path($path), '/');
+                if (str_starts_with($normalized_route, 'wp-json/')) {
+                    $normalized_route = substr($normalized_route, strlen('wp-json/'));
+                }
+                if (function_exists('rest_get_url_prefix')) {
+                    $rest_prefix = trim((string)rest_get_url_prefix(), '/');
+                    if ($rest_prefix !== '' && str_starts_with($normalized_route, $rest_prefix . '/')) {
+                        $normalized_route = substr($normalized_route, strlen($rest_prefix) + 1);
+                    }
+                }
                 
                 // VGT SUPREME: Dynamic Namespace Registry via Filter
+                // Include Titan's own anonymous CSP report collector endpoint (GF-008).
                 $allowed_namespaces = apply_filters('vis_titan_allowed_rest_namespaces', [
+                    'visiongaia/v1/titan/csp-report',
                     'contact-form-7/v1', 'wc/v3', 'wc/store', 'wp/v2/types', 
                     'akismet/v1', 'yoast/v1', 'rankmath/v1', 'acf/v3', 'oembed/1.0'
                 ]);

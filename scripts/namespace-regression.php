@@ -52,6 +52,40 @@ foreach ($domainRoots as $domainRoot) {
         if (str_contains($source, 'VisionGaia\\Integrity\\') || str_contains($source, 'VGT\\Sentinel\\')) {
             $failures[] = 'Legacy namespace reference escaped boundary: ' . $relative;
         }
+        // Catch unqualified global VIS_*/VGT_* static calls or instantiations inside namespaced files
+        // (GF-001 class of bug: class_exists('VIS_Security') passes while VIS_Security::foo() fatals).
+        if (preg_match('/^\s*namespace\s+[A-Za-z0-9_\\\\]+\s*;/m', $source) === 1) {
+            $uses = [];
+            if (preg_match_all('/^\s*use\s+(?:function\s+|const\s+)?([^;]+);/m', $source, $um)) {
+                foreach ($um[1] as $u) {
+                    foreach (explode(',', $u) as $part) {
+                        $part = trim($part);
+                        if (preg_match('/as\s+(\w+)$/i', $part, $am)) {
+                            $uses[$am[1]] = true;
+                        } else {
+                            $segs = explode('\\', $part);
+                            $uses[end($segs)] = true;
+                        }
+                    }
+                }
+            }
+            if (preg_match_all('/(?<![\\\\A-Za-z0-9_>:\$])((?:VIS|VGT)_[A-Za-z0-9_]+)\s*::(?!class\b)/m', $source, $cm, PREG_OFFSET_CAPTURE)) {
+                foreach ($cm[1] as $m) {
+                    if (!isset($uses[$m[0]])) {
+                        $line = substr_count(substr($source, 0, $m[1]), "\n") + 1;
+                        $failures[] = 'Unqualified global static call in namespaced file: ' . $relative . ':' . $line . ' (' . $m[0] . '::)';
+                    }
+                }
+            }
+            if (preg_match_all('/\bnew\s+((?:VIS|VGT)_[A-Za-z0-9_]+)\b/m', $source, $cm, PREG_OFFSET_CAPTURE)) {
+                foreach ($cm[1] as $m) {
+                    if (!isset($uses[$m[0]])) {
+                        $line = substr_count(substr($source, 0, $m[1]), "\n") + 1;
+                        $failures[] = 'Unqualified global instantiation in namespaced file: ' . $relative . ':' . $line . ' (new ' . $m[0] . ')';
+                    }
+                }
+            }
+        }
     }
 }
 

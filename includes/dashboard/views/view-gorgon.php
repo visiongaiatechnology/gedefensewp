@@ -18,7 +18,7 @@ $nodes = isset($config['gorgon_nodes']) && is_array($config['gorgon_nodes']) ? $
 // Real metrics
 $total_vectors_sent = (int)get_option('vgt_gorgon_total_vectors', 0);
 $total_bans_assimilated = (int)get_option('vgt_gorgon_total_bans', 0);
-$nexus_url = $config['gorgon_nexus_url'] ?? 'https://next.visiongaia.de/api/v1/telemetry/sync';
+$nexus_url = $config['gorgon_nexus_url'] ?? 'https://example.com/api/v1/telemetry/sync';
 $api_key   = $config['gorgon_api_key'] ?? '';
 if ($api_key !== '' && class_exists('VIS_Vault')) {
     $api_key = VIS_Vault::decrypt((string)$api_key);
@@ -58,7 +58,7 @@ if ($api_key !== '' && class_exists('VIS_Vault')) {
             <div class="vgt-config-grid">
                 <div class="vgt-field-wrap">
                     <label><?php esc_html_e('Nexus Sync Endpoint', 'vgt-sentinel'); ?></label>
-                    <input type="text" id="vgt-nexus-endpoint" name="vis_config[gorgon_nexus_url]" value="<?php echo esc_attr($nexus_url); ?>" class="vgt-field-input" placeholder="https://next.visiongaia.de/api/v1/telemetry/sync">
+                    <input type="text" id="vgt-nexus-endpoint" name="vis_config[gorgon_nexus_url]" value="<?php echo esc_attr($nexus_url); ?>" class="vgt-field-input" placeholder="https://example.com/api/v1/telemetry/sync">
                 </div>
                 <div class="vgt-field-wrap">
                     <label><?php esc_html_e('Neural Access Key', 'vgt-sentinel'); ?></label>
